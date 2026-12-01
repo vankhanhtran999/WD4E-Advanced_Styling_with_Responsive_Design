@@ -141,3 +141,68 @@ header {
 .child:hover .label {
     display: block;
 } */
+/* ===== 1. MOBILE (mặc định, không có media query) ===== */
+/* Một cột, khoảng cách 10px giữa các hàng và cột */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+}
+
+/* ===== 2. MÁY TÍNH BẢNG: từ 772px ===== */
+@media (min-width: 772px) {
+  /* Hai cột */
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Bán kính viền để tạo hình tròn */
+  .gallery img {
+    border-radius: 50%;
+  }
+
+  /* Con số cuối cùng chiếm cả hai cột */
+  .gallery > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===== 3. MÀN HÌNH LỚN: từ 992px ===== */
+/* Không lặp lại các quy tắc đã có ở 772px */
+@media (min-width: 992px) {
+  /* Mỗi con số thứ ba chiếm cả hai cột */
+  .gallery > :nth-child(3n) {
+    grid-column: span 2;
+  }
+
+  /* Xóa bán kính viền khỏi tất cả hình ảnh */
+  .gallery img {
+    border-radius: 0;
+  }
+}
+
+/* ===== 4. GIẢM CHUYỂN ĐỘNG ===== */
+/* Xóa hành vi cuộn mượt khi người dùng bật tùy chọn giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===== 5. CHẾ ĐỘ TỐI ===== */
+/* Giả sử bảng màu mặc định là sáng, nên viết truy vấn cho màu tối */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #000;
+    color: #fff3a0; /* vàng nhạt, dễ đọc trên nền đen */
+  }
+
+  .gallery > * {
+    border-color: #000;
+  }
+}
